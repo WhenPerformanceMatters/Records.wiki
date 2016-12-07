@@ -15,18 +15,18 @@ Ones the BlueprintClass object is created, the RecordClassGenerator constructs a
 
 
 ### 3. Registering the Blueprint and RecordView
-Until the blueprint and the new RecordView has not been registered, the Records API does not no the relation between the blueprint and the RecordView class. For this reason the Records.register(blueprint) method will perform the first three operations mentioned here at ones. The registration step is just a entry in the association table.
+Until the blueprint and the new RecordView has not been registered, the Records API does not know the relation between the blueprint and the RecordView class. For this reason the Records.register(blueprint) method will perform the first two operations mentioned above plus a registration step at ones. The registration is just a entry in a association table.
 
 ![](http://www.whenperformancematters.net/Records/svg/Registering Blueprint and Record.svg)
 
 
 ### 4. Allocating memory for a Record
-The first steps only need to be performed once at run-time. Afterwards a new record can be created with the Records.create(blueprint) method. This creation process includes the allocation of enough memory to hold the content of a record and the instantiation of a RecordView object pointing to this part of memory. There exists other [methods](https://github.com/WhenPerformanceMatters/Records/blob/master/src/test/java/net/wpm/record/samples/RecordsSample_10_ReuseRecordViews.java) where a RecordView is reused to allocate a new record.
+The first steps need to be performed once at run-time. Afterwards a new record can be created with the Records.create(blueprint) method. This creation process includes the allocation of enough memory to hold the content of a record and the instantiation of a RecordView object pointing to this part of memory. There exists other [methods](https://github.com/WhenPerformanceMatters/Records/blob/master/src/test/java/net/wpm/record/samples/RecordsSample_10_ReuseRecordViews.java) where a RecordView is reused to allocate a new record.
 
 ![](http://www.whenperformancematters.net/Records/svg/Allocating Record.svg)
 
 
 ### 5. Instantiating a RecordView
-A RecordView is the only way to access the data of a record. Records them self can not be instantiated. Within the API docs and the samples the naming becomes ambiguous because a RecordView looks like a Record which looks like the Blueprint. To create a new RecordView object pointing to no record the method Records.view(blueprint) can be called. It the end this is the only way to access the data of a record.
+A RecordView is the only way to access the data of a record. Records them self can not be instantiated. Within the API docs and the samples the naming becomes ambiguous because a RecordView looks like a Record which looks like the Blueprint. To create a new RecordView object pointing to no record the method Records.view(blueprint) can be called. 
 
 ![](http://www.whenperformancematters.net/Records/svg/Instantiating RecordView.svg)
