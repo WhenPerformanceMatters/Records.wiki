@@ -12,4 +12,4 @@ N = new object
 
 e.g. 0C 1B 1A 0P 1M 0N
 
-The order is sorted from cheapest to most expensive costs.
+The order is sorted from cheapest to the most expensive cost.
